@@ -1,0 +1,13 @@
+classDiagram
+  class TicketService
+  class TicketStore {
+    <<interface>>
+    +save(ticket)
+    +get(id)
+    +due(now)
+  }
+  class SqliteStore
+  class DatabaseSync
+  TicketService --> TicketStore
+  TicketStore <|.. SqliteStore
+  SqliteStore --> DatabaseSync : traduz chamadas em SQL

@@ -1,0 +1,12 @@
+classDiagram
+  class TicketService
+  class EventEmitter {
+    +emit(type, details)
+    +on(type, listener)
+  }
+  class LogListener {
+    <<function>>
+    +handle(details)
+  }
+  TicketService --> EventEmitter : publica
+  EventEmitter --> LogListener : notifica

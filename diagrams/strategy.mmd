@@ -1,0 +1,13 @@
+classDiagram
+  class SlaPolicy {
+    +deadline(priority, now)
+  }
+  class SlaStrategy {
+    <<interface>>
+    +deadline(now)
+  }
+  class CriticalSla
+  class StandardSla
+  SlaPolicy --> SlaStrategy : delega
+  SlaStrategy <|.. CriticalSla
+  SlaStrategy <|.. StandardSla

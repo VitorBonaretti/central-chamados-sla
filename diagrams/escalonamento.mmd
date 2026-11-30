@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor O as Operador
+  participant C as CLI
+  participant A as TicketService
+  participant R as SqliteStore
+  participant D as Domínio
+  participant E as EventEmitter
+  O->>C: chamada sweep
+  C->>A: chamada sweep()
+  A->>R: chamada due(now)
+  R-->>A: fluxo de chamados vencidos
+  loop Cada chamado vencido
+    A->>D: chamada escalate(ticket, now)
+    D-->>A: chamado com estado escalado
+    A->>R: chamada save(ticket)
+    A->>E: evento ticket.escalated
+    E-->>O: fluxo JSON em stderr
+  end
+  A-->>C: quantidade escalada
+  C-->>O: fluxo JSON em stdout
