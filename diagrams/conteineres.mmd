@@ -1,0 +1,7 @@
+flowchart LR
+  O["Operador"] -->|chamada: comandos| C
+  subgraph S["Central de Chamados SLA"]
+    C["CLI Node.js"] -->|chamada: SQL embutido| D[("SQLite")]
+    D -->|arquivo: persistência| F["tickets.sqlite"]
+  end
+  C -->|fluxo: JSON| O

@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph C["CLI Node.js"]
+    M["Composição — src/main.js"] -->|chamada: casos de uso| A["Aplicação — src/application"]
+    M -->|chamada: composição| I["Adaptador SQLite — src/infrastructure"]
+    A -->|chamada: regras| D["Domínio — src/domain"]
+    A -->|chamada: contrato de dados| I
+    A -->|evento: transições| E["EventEmitter e assinante de log"]
+  end
+  I -->|chamada: SQL| S[("SQLite")]
+  E -->|fluxo: JSON| L["stderr"]
